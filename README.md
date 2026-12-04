@@ -2,17 +2,46 @@
 
 A web application for the Assignment 4 road-construction RFI workflow. It provides role-based RFI actions, lower-layer coverage and overlap checks, inspection approvals, chainage progress, monthly targets, alerts, and an immutable audit log.
 
-## Run it
+## Start from scratch
 
-### Docker (one command)
+### 1. Install the tools
 
-Requires Docker with Compose and a running Docker engine. After cloning the repository, open a terminal in the project folder and run:
+Choose one way to run the app:
+
+- **Docker (recommended):** Install Git and Docker Desktop. Start Docker Desktop and wait until its engine is running. On Windows, Docker Desktop uses WSL 2. You do **not** need to install Node.js separately for this option.
+- **Node.js:** Install Git and Node.js 22.13 or newer. npm is included with Node.js.
+
+### 2. Clone the project
+
+Open a terminal in the folder where you want to save the project, then run:
+
+```sh
+git clone https://github.com/RiddhiArora24/StretchProof.git
+cd StretchProof
+```
+
+If `StretchProof` is already on your computer, skip `git clone` and open a terminal inside that folder.
+
+### 3A. Start with Docker
+
+Make sure Docker Engine is running, then from inside `StretchProof` run:
 
 ```sh
 docker compose up --build
 ```
 
-This builds and starts the Node backend and serves the web UI on <http://localhost:4173>. The SQLite database persists in the Docker volume `rodic-data`; stop the app with `Ctrl+C`. Use `docker compose down` to stop it later.
+Open <http://localhost:4173>. Keep the terminal open while the app runs. Stop with `Ctrl+C`; later, `docker compose down` stops the container. The SQLite database persists in the Docker volume `rodic-data`.
+
+### 3B. Or start with Node.js
+
+From inside `StretchProof`, run:
+
+```sh
+npm install
+npm start
+```
+
+Open <http://localhost:4173>. The project already includes `package.json`, so `npm init` is not needed. There are currently no third-party npm dependencies; `npm install` is included as the standard setup step and does not need Node modules to be preinstalled.
 
 ## Project roles
 
@@ -52,4 +81,3 @@ Select a project role at the entry screen. The browser sends requests to the Nod
 - `rfi-core.js` — chainage, interval, minimum-length, and transition rules.
 - `app.js`, `index.html`, `styles.css` — responsive dashboard and workflow UI.
 - `rfi-core.test.js` — automated checks for the core assignment rules.
-
