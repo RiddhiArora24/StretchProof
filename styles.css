@@ -82,3 +82,4 @@ body:after{content:'';position:fixed;inset:0;z-index:5;pointer-events:none;backg
 .layer-list>div{min-height:39px;transition:padding .2s ease,background .2s ease}
 .layer-list>div:hover{padding-left:9px;background:#78c8ff0b}
 @media(max-width:760px){.login-card{width:min(440px,calc(100% - 36px));padding:30px 26px 24px}.login-card .brand{margin-bottom:30px}.login-card h1{font-size:clamp(37px,9vw,46px)}.login-aside{display:none}}
+.form-error{margin-top:12px;padding:12px 14px;border:1px solid #ff708b88;border-radius:9px;background:#5b1d34;color:#ffdce4;font-size:13px;line-height:1.5;font-weight:600}.form-error[hidden]{display:none}.primary:disabled{opacity:.75;cursor:wait}
